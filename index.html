@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday Ma Ma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --pink-1: #fff6fb;
+        --pink-2: #ffd9ea;
+        --pink-3: #ff9fc8;
+        --rose: #d94d8b;
+        --ink: #4f2540;
+        --cream: #fff7e7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Nunito, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 700px at 0% 0%, #ffeef7 0%, transparent 60%),
+          radial-gradient(1000px 600px at 100% 100%, #ffe7f2 0%, transparent 58%),
+          linear-gradient(140deg, var(--pink-1), var(--cream));
+      }
+
+      .floating {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .float-heart,
+      .float-star {
+        position: absolute;
+        animation: drift linear infinite;
+      }
+
+      .float-heart {
+        width: 14px;
+        height: 14px;
+        background: rgba(217, 77, 139, 0.35);
+        transform: rotate(45deg);
+      }
+
+      .float-heart::before,
+      .float-heart::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .float-heart::before {
+        left: -7px;
+      }
+
+      .float-heart::after {
+        top: -7px;
+      }
+
+      .float-star {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 205, 97, 0.75);
+        box-shadow: 0 0 10px rgba(255, 205, 97, 0.8);
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 16px 44px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(217, 77, 139, 0.2);
+        border-radius: 24px;
+        padding: clamp(18px, 4vw, 30px);
+        box-shadow: 0 16px 32px rgba(125, 45, 85, 0.14);
+        backdrop-filter: blur(4px);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #874c68;
+        background: #fff;
+        border: 1px solid rgba(217, 77, 139, 0.25);
+      }
+
+      h1 {
+        margin: 12px 0 8px;
+        font-family: Parisienne, cursive;
+        font-size: clamp(3rem, 9vw, 6rem);
+        color: var(--rose);
+        line-height: 0.95;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: clamp(1.02rem, 2vw, 1.22rem);
+      }
+
+      .music-row {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #ff79b4, #e24b8f);
+        color: #fff;
+      }
+
+      .btn-light {
+        background: #fff;
+        color: #8d4567;
+        border: 1px solid rgba(217, 77, 139, 0.35);
+      }
+
+      .cake-area {
+        display: grid;
+        place-items: center;
+        min-height: 300px;
+      }
+
+      .cake {
+        position: relative;
+        width: min(320px, 100%);
+        height: 250px;
+      }
+
+      .plate {
+        position: absolute;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        width: 240px;
+        height: 20px;
+        border-radius: 999px;
+        background: #e9d8be;
+      }
+
+      .layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 2px solid #e3a5c2;
+        border-radius: 18px;
+      }
+
+      .layer.bottom {
+        bottom: 36px;
+        width: 200px;
+        height: 90px;
+        background: linear-gradient(#ffd4e6, #f8b5d2);
+      }
+
+      .layer.top {
+        bottom: 112px;
+        width: 150px;
+        height: 62px;
+        background: linear-gradient(#ffe7f1, #fdcde0);
+      }
+
+      .icing {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        border: 2px solid #f1e3ce;
+        background: #fff8ef;
+      }
+
+      .icing.bottom {
+        bottom: 107px;
+        width: 203px;
+        height: 15px;
+      }
+
+      .icing.top {
+        bottom: 168px;
+        width: 152px;
+        height: 13px;
+      }
+
+      .candle {
+        position: absolute;
+        bottom: 171px;
+        width: 12px;
+        height: 44px;
+        border-radius: 8px;
+        background: repeating-linear-gradient(45deg, #fff 0 6px, #ee8cb5 6px 12px);
+      }
+
+      .candle.left {
+        left: calc(50% - 28px);
+      }
+
+      .candle.mid {
+        left: calc(50% - 6px);
+      }
+
+      .candle.right {
+        left: calc(50% + 16px);
+      }
+
+      .flame {
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 16px;
+        border-radius: 50% 50% 55% 55%;
+        background: radial-gradient(circle at 50% 25%, #fff9be, #ffcc62 60%, #ff9331);
+        animation: flicker 0.9s ease-in-out infinite;
+      }
+
+      .photo-letter {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 18px;
+      }
+
+      .photo-wrap {
+        overflow: hidden;
+      }
+
+      .photo-wrap img {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+
+      .letter h2 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        color: #903d65;
+      }
+
+      .letter p {
+        margin: 0;
+        line-height: 1.75;
+      }
+
+      .sign {
+        margin-top: 12px;
+        text-align: right;
+        font-weight: 700;
+      }
+
+      @keyframes flicker {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.08) rotate(-2deg);
+        }
+      }
+
+      @keyframes drift {
+        from {
+          transform: translateY(105vh);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.75;
+        }
+        to {
+          transform: translateY(-12vh);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .photo-letter {
+          grid-template-columns: 1fr;
+        }
+
+        .photo-wrap img {
+          min-height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating" id="floating" aria-hidden="true"></div>
+
+    <main class="page">
+      <section class="hero">
+        <article class="card">
+          <span class="tag">For My Ma Ma</span>
+          <h1>Happy Birthday</h1>
+          <p class="subtitle">
+            To my sweet Ma Ma, you are my sunshine, my peace, and my biggest smile.
+            Today is all about you.
+          </p>
+
+          <div class="music-row">
+            <button class="btn-primary" id="playBtn" type="button">Play Music</button>
+            <button class="btn-light" id="pauseBtn" type="button">Pause Music</button>
+          </div>
+        </article>
+
+        <article class="card cake-area" aria-label="Birthday cake with candles">
+          <div class="cake">
+            <div class="icing top"></div>
+            <div class="layer top"></div>
+            <div class="icing bottom"></div>
+            <div class="layer bottom"></div>
+
+            <div class="candle left"><span class="flame"></span></div>
+            <div class="candle mid"><span class="flame"></span></div>
+            <div class="candle right"><span class="flame"></span></div>
+
+            <div class="plate"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="photo-letter">
+        <article class="card photo-wrap">
+          <img src="dc8f4446-4834-42f1-8443-a77fd484e3e5.jpeg" alt="Ma Ma" />
+        </article>
+
+        <article class="card letter">
+          <h2>My Birthday Wish For You</h2>
+          <p>
+            Happy birthday, my love. Thank you for making life feel warm, gentle, and full of joy.
+            I hope your new year is filled with laughter, health, beautiful surprises, and dreams that
+            come true. I love you so much, Ma Ma.
+          </p>
+          <div class="sign">Forever Yours</div>
+        </article>
+      </section>
+    </main>
+
+    <audio id="bgMusic" src="andriig-happy-birthday-471211.mp3" loop preload="auto"></audio>
+
+    <script>
+      const floating = document.getElementById('floating');
+      const bgMusic = document.getElementById('bgMusic');
+      const playBtn = document.getElementById('playBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+
+      function addFloating(shapeClass, count) {
+        for (let i = 0; i < count; i += 1) {
+          const item = document.createElement('span');
+          item.className = shapeClass;
+          item.style.left = `${Math.random() * 100}vw`;
+          item.style.animationDuration = `${9 + Math.random() * 12}s`;
+          item.style.animationDelay = `${-Math.random() * 12}s`;
+          item.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
+          floating.appendChild(item);
+        }
+      }
+
+      addFloating('float-heart', 30);
+      addFloating('float-star', 20);
+
+      async function playMusic() {
+        try {
+          await bgMusic.play();
+        } catch (err) {
+          // Mobile browsers can block autoplay; user can press Play.
+        }
+      }
+
+      playMusic();
+
+      playBtn.addEventListener('click', playMusic);
+      pauseBtn.addEventListener('click', () => bgMusic.pause());
+
+      document.addEventListener(
+        'click',
+        () => {
+          if (bgMusic.paused) playMusic();
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
